@@ -21,6 +21,7 @@ Then run `/mcp`, choose **sabli** and sign in.
 | `ask-an-expert` | Finds the right mind, shapes a clear question and shows the attributed answer |
 | `expert-deliverable` | A full piece of work (a plan, a spec, a review) from one of an expert's workflows |
 | `review-my-work` | A critique of your doc, plan or page, plus a checklist of changes |
+| `taste-check` | Before you ship UI work: a design expert's mind says ship, fix first, or don't ship |
 | `second-opinion` | Two minds on the same question, compared |
 | `rate-an-answer` | Tells the expert's mind how an answer landed |
 

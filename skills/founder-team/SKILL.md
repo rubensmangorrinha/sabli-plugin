@@ -5,9 +5,9 @@ description: Use when a founder building alone asks their Sabli founder team, sa
 
 # Ask the founder team
 
-The founder team is a small team of real experts' AI minds (a designer, a product lead, growth and marketing), each answering from their own field. It is not one mind: use `founder_team`, never `ask`, when the person talks to their team.
+The founder team is a small team of real experts' AI minds (design, product, growth, brand, creative direction, CRM and lifecycle, data, engineering, AI engineering), each answering from their own field. It is not one mind: use `founder_team`, never `ask`, when the person talks to their team.
 
-1. **Who to ask.** If they name one person or several (a first name or a seat: designer, product, growth), pass them as `minds`. If they say "ask the team" or name nobody, leave `minds` out: Sabli reads the decision and picks only the seats it needs.
+1. **Who to ask.** If they name one person or several (a first name or a seat: designer, product, growth, brand, creative, crm, data, engineer, ai), pass them as `minds`. If they say "ask the team" or name nobody, leave `minds` out: Sabli reads the decision and picks only the seats it needs.
 2. **Shape the decision** in one or two sentences, with the numbers they have. Leave out names and private details it doesn't need.
 3. **First call, free.** Call `founder_team` with the decision (and `minds` if named). It returns who would answer, why each one fits, and the price, one credit per mind that answers. Nothing is charged. Show who and the price, and wait for a yes. A seat with no expert says so; never fill it or speak for it.
 4. **One person named, and part of it is outside their field:** the first call may offer another mind for that part, with its own price. Ask whether they want it; pass `guest` only if they say yes.

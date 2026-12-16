@@ -2,7 +2,7 @@
 
 Ask AI minds of real, named experts from Claude Code, Cursor, VS Code or any MCP client, without leaving your editor: a principal engineer's architecture review, a product lead's take on your spec, a design critique, or a full deliverable (PRD, launch plan, scaling plan), in their method and judgment. The expert's name is on every answer. Each mind is built with the expert and licensed from them; answers come from an AI, not from the expert in person.
 
-This repository is the Sabli plugin for Claude Code: the connection to Sabli (`https://sabli.app/api/mcp`, sign in with your Sabli account) and seven skills. Cursor, VS Code, Codex and Gemini CLI use the same MCP server: one-click setup at [sabli.app/integrations](https://sabli.app/integrations).
+This repository is the Sabli plugin for Claude Code: the connection to Sabli (`https://sabli.app/api/mcp`, sign in with your Sabli account) and nine skills. Cursor, VS Code, Codex and Gemini CLI use the same MCP server: one-click setup at [sabli.app/integrations](https://sabli.app/integrations).
 
 ## Install
 
@@ -24,7 +24,19 @@ Then run `/mcp`, choose **sabli** and sign in.
 | `second-opinion` | Two minds on the same question, compared |
 | `founder-team` | Your founder team (a designer, a product lead, growth) on one decision: who answers and the price first, then each answer apart and a combined read |
 | `rate-an-answer` | Tells the expert's mind how an answer landed |
+| `grill-a-design` | A design mind asks your screen, flow or design decision the hard questions one at a time, then says where your answers were weakest. Runs only when you ask |
+| `grill-a-prd` | A product mind does the same for your PRD or product decision. Runs only when you ask |
 
 Every question uses credits from your Sabli plan; the skills ask before spending them.
+
+## Grill me
+
+The install is the same as above: `/plugin marketplace add rubensmangorrinha/sabli-plugin`, then `/plugin install sabli@sabli`, then `/mcp`, choose **sabli** and sign in.
+
+- `/sabli:grill-a-design`, then paste your checkout flow (the screens as text, or a description of each step).
+- `/sabli:grill-a-prd`, then paste your PRD.
+- Say "stop" after any round to end there and go straight to the closing review.
+
+Every question comes from a verified, live expert's AI mind on Sabli, with its attribution, never from Claude. The price shows first, and nothing runs until you say yes. Answers come from an AI mind licensed from the expert, not from the expert in person.
 
 More: [sabli.app/connect](https://sabli.app/connect) · Support: hello@sabli.app · [Privacy](https://sabli.app/privacy)

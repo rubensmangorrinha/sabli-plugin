@@ -1,9 +1,13 @@
 {
   "name": "sabli-grill-me",
-  "displayName": "Sabli · Grill me (draft)",
+  "displayName": "Sabli \u00b7 Grill me (draft)",
   "version": "0.1.0",
   "description": "Draft, off by default: grill a design or a PRD with a real expert's mind on Sabli. Needs the sabli plugin for its connection.",
-  "author": { "name": "Sabli", "email": "hello@sabli.app", "url": "https://sabli.app" },
-  "homepage": "https://sabli.app/services/grill-me?ref=grill-me",
+  "author": {
+    "name": "Sabli",
+    "email": "hello@sabli.app",
+    "url": "https://sabli.app"
+  },
+  "homepage": "https://sabli.app/website-review?ref=grill-me",
   "license": "Proprietary"
 }

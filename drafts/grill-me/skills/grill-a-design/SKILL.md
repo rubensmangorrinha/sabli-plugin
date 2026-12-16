@@ -28,14 +28,14 @@ Say, in one short line: "{Name}'s mind (AI) will ask 4 questions, one at a time,
 
 For each round, call `ask` with the mind's id and:
 - `question`: "Grill this, as you would in a review. Ask me the one hardest question you'd ask next about it, about who it's for, what it should make them do, the states it hides and what could go. Only the question and, in one short line, why it matters. Don't answer it. This is question {n} of {total}."
-- `work`: the work, on the first round only.
-- `context`: the work in a few lines, then every earlier question and their answer, word for word.
+- Put the work itself in \`question\`, after the instruction, trimmed to about 3,000 characters (keep what the questions are about). Don't pass \`work\`: that turns the call into a critique.
+- \`context\`: every earlier question and their answer, word for word, newest last. It holds 4,000 characters and keeps the start, so if it's longer, shorten the earliest answers first, never the latest.
 
 Show the mind's question as Sabli returns it, with its attribution. Then wait for their answer. Don't answer for them, soften the question or add your own. If they say stop, skip to step 5 with the rounds so far, or end without it if they'd rather not spend the credit.
 
 ## 5. The closing review
 
-Call `ask` once more with `context` holding every question and answer, and `question`: "Where were my answers weakest, and what should I settle before I go on? Name the one weakest answer first. Then, in my words, list what held up." Show it as returned, with its attribution.
+Call `ask` once more with `context` holding every question and answer (the same rule: shorten the earliest first), and `question`, followed by the trimmed work: "Where were my answers weakest, and what should I settle before I go on? Name the one weakest answer first. Then, in my words, list what held up." Show it as returned, with its attribution.
 
 ## 6. One save, only on a yes
 

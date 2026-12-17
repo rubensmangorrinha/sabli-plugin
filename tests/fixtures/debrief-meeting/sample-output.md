@@ -1,41 +1,33 @@
-<!-- A real run of the debrief-meeting prompt on customer-discovery-call.md, through Sabli MCP `ask`, 2026-12-16. Shown as returned, without the private run link. -->
-
-# Reminders aren't proven yet: the customer already left a tool that sent them
-
-In short: The room heard enthusiasm and treated it as a build decision. The strongest evidence in the call cuts the other way: the customer's last tool sent reminders, and they still went back to their spreadsheet. I'd treat "reminders next" as a hypothesis to test, not a conclusion.
+<!-- A real run of the debrief-meeting prompt on customer-discovery-call.md, through Sabli MCP `ask`, 2026-12-17. Shown as returned, without the private run link. -->
 
 ## What the room missed
 
-- The churn story. The customer said "The last tool I tried sent one on a Sunday," so that tool did reminders. Asked why they stopped: "It was fine, I just went back to my spreadsheet. Easier." Reminders didn't keep them. Nobody asked what "easier" meant, and that's basically the real competitor.
-  - Key point: if reminders didn't stop churn last time, they're unlikely to be the aha moment this time.
-- The size of the pain, and the metric behind it. "Maybe a third of the time? I don't track it." Combined with "Four or five. Some months only two," that's roughly one or two late invoices a month. Nobody asked what a late payment costs them. Nobody said which metric this moves: activation, conversion or retention.
-- The pain was named, then jumped past. The customer said "I hate chasing people, it feels awkward." The next line pitched a solution: "If the app sent the reminder for you, automatically, would that help?" The problem might be the awkwardness rather than the effort. That leads to different designs, for example the tone and timing rules below. The call closed with "Reminders are clearly the thing" before that was explored.
+- The customer already had automatic reminders and left. "The last tool I tried sent one on a Sunday and my client was annoyed." Then: "I stopped using it after a month." Then: "It was fine, I just went back to my spreadsheet. Easier." Nobody asked what made the spreadsheet easier. The PM moved straight on to "Would you want to see who opened the invoice?" That's the opposite of "Reminders are clearly the thing." It suggests reminders didn't keep her last time, and that setup or habit might be the real competitor.
+
+Key point: The strongest evidence on the call argues against the conclusion the room reached, and it went unexplored.
+
+- The volume may be too low for reminders to matter. "Four or five. Some months only two." With "Maybe a third of the time?", that's roughly one late invoice a month, sometimes none. If your metric this quarter is activation or conversion, most users might go weeks without seeing a reminder fire. That makes it hard to reach the aha moment inside a trial. Nobody said which metric this decision is meant to move.
+
+- The size of the pain is a guess. "Maybe a third of the time? I don't track it." The felt problem is emotional: "I hate chasing people, it feels awkward." That might mean the job is avoiding awkwardness, not getting paid faster. Those lead to different features and different success metrics. The room didn't separate them.
 
 ## Polite lies and weak signals
 
-- "Oh, that would be amazing. I'd definitely use that." This was an answer to a leading yes/no question, and it's a statement about the future, not past behaviour.
-- "Yeah, probably. Depends on the price, but yeah." There's no price and no commitment, so this isn't willingness to pay.
-- "Sure, that would be nice to have." This was about open tracking. "Nice to have" is the customer politely saying it doesn't matter much.
-- "Happy to try it when it's ready, send me a link." This costs them nothing today. A real signal would be a pre-order, a date, or sharing a real overdue invoice now.
+- "Oh, that would be amazing. I'd definitely use that." This answered a leading hypothetical: "If the app sent the reminder for you, automatically, would that help?" Enthusiasm about a future feature isn't evidence, especially from someone who dropped a tool that had it.
+- "Yeah, probably. Depends on the price, but yeah." No price was named, so this isn't a willingness-to-pay signal.
+- "Sure, that would be nice to have." This was about open tracking. "Nice to have" is a polite no.
+- "Happy to try it when it's ready, send me a link." There's no date and no commitment, and nothing was asked of her today. You might try asking for something real next time, like forwarding the next invoice that goes late so it can be handled for her.
 
 ## The 1 question to ask next
 
-"The last tool you tried sent reminders for you, and you went back to your spreadsheet. What made the spreadsheet easier than keeping that tool?"
+"You mentioned the last tool sent reminders for you, and after a month you went back to your spreadsheet because it was easier. What exactly was easier about the spreadsheet?"
 
 ## Spoken rules
 
-- Designer: "We think reminders should never sound like a debt collector."
-- Designer: "First reminder is friendly, no red, no "overdue" in the subject line."
-- PM: "And we never send a reminder on a weekend." The customer backed this with a real moment: "my client was annoyed."
-
-Key point: the tone and timing rules are the best-evidenced thing in the call. They speak to "it feels awkward", which might matter more than the automation itself.
-
-## Next steps
-
-- You might try a few more interviews built around past behaviour: the last late invoice, and the last tool abandoned. Do this before committing build time.
-- Decide which metric reminders are meant to move. If it's retention, watch 30-day return usage alongside reminder sends.
+- Reminder tone (Designer): "We think reminders should never sound like a debt collector."
+- First reminder styling (Designer): "First reminder is friendly, no red, no 'overdue' in the subject line." The PM agreed: "Agreed."
+- Send timing (PM): "And we never send a reminder on a weekend." The customer's experience backs this up: "The last tool I tried sent one on a Sunday and my client was annoyed."
 
 ---
-Mind: ruben-mangorrinha@1.0.0 · Creator: Ruben Mangorrinha · Run: run_1a80aa354e50 · Channel: mcp
+Mind: ruben-mangorrinha@1.0.0 · Creator: Ruben Mangorrinha · Run: run_df971e85f725 · Channel: mcp
 License: platform-exclusive, commercial
 Generated by an AI mind licensed from Ruben Mangorrinha, not by Ruben personally.

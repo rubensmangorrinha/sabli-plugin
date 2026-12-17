@@ -91,7 +91,9 @@ for (const [dir, headings] of Object.entries(ON_REQUEST)) {
 
 // 4. The debrief fixture: the sample has the sections, and every quote is in the transcript.
 const fx = join(root, "tests", "fixtures", "debrief-meeting");
-const transcript = readFileSync(join(fx, "customer-discovery-call.md"), "utf8").toLowerCase();
+// Quote marks inside a quote may change style ("overdue" as 'overdue'); the words may not.
+const norm = (t) => t.toLowerCase().replace(/["'\u2018\u2019\u201c\u201d]/g, "'");
+const transcript = norm(readFileSync(join(fx, "customer-discovery-call.md"), "utf8"));
 const sampleFile = join(fx, "sample-output.md");
 const sample = readFileSync(sampleFile, "utf8");
 const SECTIONS = ["## What the room missed", "## Polite lies and weak signals", "## The 1 question to ask next", "## Spoken rules"];
@@ -101,7 +103,7 @@ if (!/licensed from .+, not by .+ personally/.test(sample)) fail(sampleFile, "mi
 const quoted = sample.replace(/## The 1 question to ask next[\s\S]*?(?=\n## )/, "");
 let checked = 0;
 for (const m of quoted.matchAll(/"([^"\n]+)"/g)) {
-  const q = m[1].trim().replace(/[.,?!]+$/, "").toLowerCase();
+  const q = norm(m[1].trim().replace(/[.,?!]+$/, ""));
   if (q.length < 6) continue;
   checked++;
   if (!transcript.includes(q)) fail(sampleFile, `quote not in the transcript: "${m[1]}"`);

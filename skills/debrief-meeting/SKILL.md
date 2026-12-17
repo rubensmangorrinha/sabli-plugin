@@ -44,7 +44,7 @@ For a squad, after the answers and in your own voice, clearly marked as Claude's
 
 ## 5. Check the quotes
 
-Before you show anything as final, check every quote in each answer against the transcript. If a quote isn't in it, say under that answer "This quote isn't in the transcript: {quote}." Never fix it silently and never fill a gap with a quote of your own.
+Before you show anything as final, check every quote in each answer against the transcript, and that the role it names said it. If a quote isn't in it, say under that answer "This quote isn't in the transcript: {quote}." If it names the wrong person, say "In the transcript, {role} said this, not {named role}." Never fix it silently and never fill a gap with a quote of your own.
 
 ## 6. The rules, saved only on a yes
 

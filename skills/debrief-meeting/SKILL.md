@@ -49,12 +49,12 @@ Before you show anything as final, check every quote in each answer against the 
 ## 6. The rules, saved only on a yes
 
 If an answer listed spoken rules, offer once in one line:
-- "Save these as my taste?" if they are about how things look, feel or work.
-- Otherwise "Save these in your mind?"
+- "Save these as my taste?" if they are about how things look, feel or work. They're kept as drafts: nothing uses them until they approve them in Mind Studio.
+- Otherwise "Save these in your mind? They go in straight away, and you can take them out again."
 
-Only rules the person said themselves, or agreed to out loud in the meeting, can be saved: name any other rule as someone else's and leave it out of the save.
+Only rules the person said themselves, or agreed to out loud in the meeting, can be saved: name any other rule as someone else's and leave it out of the save. At most 3 rules are saved: if more qualify, name the 3 you would save, strongest first, in the offer itself.
 
-Never save unless they say yes. On a yes, call `save_grill_draft` with `kind` (`"taste"` for "Save these as my taste", else `"mind"`), `topic` (the meeting type and its subject, a few words), `held` (the rules, one each, in the words said in the meeting), `open` (what the room missed, as the mind named it) and `yes: true`. It's saved as a draft: nothing uses it until they approve each rule in Mind Studio.
+Never save unless they say yes. On a yes, call `save_grill_draft` with `kind` (`"taste"` for "Save these as my taste", else `"mind"`), `topic` (the meeting type and its subject, a few words), `held` (those 3 rules at most, one each, in the words said in the meeting), `open` (what the room missed, as the mind named it), `skill: "debrief"` if the tool lists it as an option (otherwise leave `skill` out) and `yes: true`. Then say where they went: drafts in Mind Studio, Taste, for taste; in their mind for mind, where `remove_from_my_mind` takes one out if they ask.
 
 If `save_grill_draft` isn't available, say "Saving isn't on yet for your account. Here are the rules to copy:" and list each rule as one plain line, `Rule: ... (said by {role})`. Don't save any other way. If they say no, don't offer again.
 

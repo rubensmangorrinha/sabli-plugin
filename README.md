@@ -45,6 +45,6 @@ Every question comes from a verified, live expert's AI mind on Sabli, with its a
 - `/sabli:debrief-meeting`, then paste the transcript or your call notes, or point to the file. Works for design critiques, PRD reviews, customer discovery calls and founder syncs.
 - Ask for a "squad" or a "roundtable" to have up to 3 minds read it, with where they disagree and the one trade-off you decide.
 
-No summary and no action items: what the room missed (at most 3), polite lies and weak signals on customer calls, the one question to ask next, and the rules said out loud, quoted word for word from the transcript. The price shows first, and rules are saved to Mind Studio only on your yes, as drafts you approve there.
+No summary and no action items: what the room missed (at most 3), polite lies and weak signals on customer calls, the one question to ask next, and the rules said out loud, quoted word for word from the transcript. The price shows first, and up to 3 rules are saved only on your yes: to your taste as drafts you approve in Mind Studio, or straight into your mind.
 
 More: [sabli.app/connect](https://sabli.app/connect) · Support: hello@sabli.app · [Privacy](https://sabli.app/privacy)

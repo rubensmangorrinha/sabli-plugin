@@ -101,14 +101,32 @@ for (const s of SECTIONS) if (!sample.includes(`\n${s}\n`)) fail(sampleFile, `mi
 if (!/licensed from .+, not by .+ personally/.test(sample)) fail(sampleFile, "missing the attribution line");
 // The next question is the mind's own words, not a quote from the call.
 const quoted = sample.replace(/## The 1 question to ask next[\s\S]*?(?=\n## )/, "");
+// The sample is kept as returned; a phrase the mind put in quote marks that is not a quote is named in its header.
+const notQuotes = [...sample.matchAll(/<!-- not a quote: "([^"]+)"/g)].map((m) => norm(m[1]));
 let checked = 0;
 for (const m of quoted.matchAll(/"([^"\n]+)"/g)) {
   const q = norm(m[1].trim().replace(/[.,?!]+$/, ""));
-  if (q.length < 6) continue;
+  if (q.length < 6 || notQuotes.includes(q) || m.index < sample.indexOf("-->")) continue;
   checked++;
   if (!transcript.includes(q)) fail(sampleFile, `quote not in the transcript: "${m[1]}"`);
 }
 if (checked < 5) fail(sampleFile, `expected at least 5 quotes from the call, found ${checked}`);
+
+// A quote given to a role ("Designer: "...") must come from that role's own lines.
+const raw = readFileSync(join(fx, "customer-discovery-call.md"), "utf8");
+const said = {};
+for (const line of raw.split("\n")) {
+  const m = line.match(/^([A-Z][A-Za-z ]{0,20}): (.+)$/);
+  if (m && !["Type"].includes(m[1])) said[m[1]] = (said[m[1]] || "") + "\n" + norm(m[2]);
+}
+let attributed = 0;
+for (const m of quoted.matchAll(/\b([A-Z][A-Za-z]{1,20}): "([^"\n]+)"/g)) {
+  if (!(m[1] in said)) continue;
+  attributed++;
+  const q = norm(m[2].trim().replace(/[.,?!]+$/, ""));
+  if (!said[m[1]].includes(q)) fail(sampleFile, `"${m[2]}" is given to ${m[1]}, who didn't say it`);
+}
+if (attributed < 3) fail(sampleFile, `expected at least 3 quotes with their speaker, found ${attributed}`);
 
 // 5. House style: no em dashes, no emojis.
 for (const file of files(root)) {
@@ -122,4 +140,4 @@ if (errors.length) {
   console.error(errors.map((e) => `x ${e}`).join("\n"));
   process.exit(1);
 }
-console.log(`ok: ${skills.length} skills, README, debrief fixture (${checked} quotes checked), house style`);
+console.log(`ok: ${skills.length} skills, README, debrief fixture (${checked} quotes, ${attributed} speakers checked), house style`);

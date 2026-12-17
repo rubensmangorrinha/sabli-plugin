@@ -42,9 +42,9 @@ Call `ask` once more with every question and answer in `context`, and as `questi
 
 After the closing review, and only then, offer once in one line:
 - "Save as my taste?" if the session tested their taste (why it looks, feels or works the way it does).
-- Otherwise "Save in your mind?"
+- Otherwise "Add this to your mind?"
 
-Never save unless they say yes. On a yes, call `save_grill_draft` with `kind` (`"taste"` for "Save as my taste", else `"mind"`), `topic` (a few words), `held` (what held up, one point each, in their own words), `open` (the weakest points the review named) and `yes: true`. It's saved as a draft: nothing uses it until they approve it in Mind Studio. If `save_grill_draft` isn't available, say "Saving isn't on yet for your account." and don't save any other way. If they say no, don't offer again.
+Never save unless they say yes. On a yes, call `save_grill_draft` with `kind` (`"taste"` for "Save as my taste?", `"mind"` for "Add this to your mind?"), `skill: "prd"`, `topic` (a few words), `held` (what held up, one point each, in their own words), `open` (the weakest points the review named) and `yes: true`. Then say what Sabli returned, in one line: a taste save waits as a draft until they approve it in Mind Studio › Taste; a mind save is in their mind from the next answer, and they can undo it with `remove_from_my_mind`. If `save_grill_draft` isn't available, say "Saving isn't on yet for your account." and don't save any other way. If they say no, don't offer again.
 
 ## 7. Close
 

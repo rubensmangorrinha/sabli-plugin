@@ -10,7 +10,7 @@ const fail = (file, msg) => errors.push(`${relative(root, file)}: ${msg}`);
 const TOOLS = new Set([
   "ask", "list_minds", "match_minds", "about_mind", "feedback", "founder_team",
   "ask_book", "review_page", "add_to_my_mind", "remove_from_my_mind", "my_skills",
-  "save_grill_draft", "quote_ask",
+  "save_grill_draft", "quote_ask", "start_my_mind",
 ]);
 
 function frontmatter(text) {

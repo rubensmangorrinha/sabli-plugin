@@ -1,55 +1,66 @@
 ---
 name: grill-a-prd
-description: Only when the person asks to grill, stress-test or poke holes in a PRD or a product decision. A live, verified product manager's mind on Sabli asks the hard questions one at a time, then says where the answers were weakest. Never start it on your own.
+description: Only when the person asks to grill, stress-test or poke holes in a PRD or a product decision. Claude asks the hard questions one at a time, free and without signing in, then says where the answers were weakest. A real product manager's mind on Sabli can grill them instead, for credits, only if they ask. Never start it on your own.
 disable-model-invocation: true
 ---
 
 # Grill a PRD
 
-A real product manager's mind on Sabli asks every question. You never write the questions yourself: each one, and the closing review, comes from the mind through Sabli's `ask` tool, with its attribution.
+The grill is free. Claude asks the questions itself, one at a time, then gives a closing review. No sign-in to Sabli and no credits: during the free rounds, never call `ask`, `match_minds` or `list_minds`, and never stop because the person is signed out or out of credits.
 
 ## 1. Get the work
 
 Ask for a PRD or a product decision, as text: pasted, a file they point to, or their description of it. Take out other people's names and personal details first.
 
-## 2. Pick the mind
+## 2. The rounds (4 by default)
 
-- If they named an expert on Sabli, use that mind.
-- Otherwise call `match_minds` with a one-line summary of the work, then `list_minds`.
-- Use only a mind with `live: true` and `verified: true`, in the Product category. Never a sample mind, and never name an expert who isn't on that list.
-- If no mind fits, say "There's no verified product manager's mind on Sabli for this yet." and stop.
-- If the Sabli connection isn't signed in, or their credits run out at any point, say so in one sentence, point them to `/mcp` to sign in or to sabli.app for credits, and stop.
+Ask one question per round, then wait for their answer. Each question is:
+- the one hardest question a senior product manager would ask next in a review, about the problem, who asked for it, the number it moves, what it costs and what to cut;
+- then, in one short line, why it matters.
 
-## 3. Price first
+Nothing else: no answer, no hints, no praise, no list of options. Each question builds on their earlier answers and goes after the weakest one. Number it ("Question 2 of 4"). Say once, with the first question, that they can say stop after any round. If they say stop, go to step 3 with the rounds so far, or end there if they'd rather not.
 
-- The price is the mind's `cost` per answer, from `list_minds`, times 5 answers (4 questions and 1 closing review). Say the total in credits, and that it comes from the mind's price on Sabli: signature minds cost more per answer than standard ones.
-- If their balance is below that total, offer fewer rounds instead (at least 2 questions and the closing review), with that total, so it never stops halfway.
-- Say they can stop at any round. Ask "Go?" and call nothing until they say yes.
+## 3. The closing review
 
-## 4. The rounds (4 by default)
+Say where their answers were weakest and what to settle before they go on: name the weakest answer first, quoting it. Then list what held up, in their own words.
 
-For each round, call `ask` with the mind's id and:
-- `question`: "Grill this, as you would in a review. Ask me the one hardest question you'd ask next, about the problem, who asked for it, the number it moves, what it costs and what to cut. Only the question and, in one short line, why it matters. Don't answer it. This is question {n} of {total}." Then the work, trimmed to about 3,000 characters. Don't pass `work`: that turns it into a critique.
-- `context`: every earlier question and their answer, word for word, newest last. If it runs past 4,000 characters, shorten the earliest answers first.
+## 4. One offer, then stop
 
-Show the question as Sabli returns it, with its attribution. Wait for their answer; never answer, soften or add to the question yourself. If they say stop, go to step 5 with the rounds so far, or end there if they'd rather not.
+After the closing review, make one offer, then stop. Don't list every option. Pick it from this chat only: never save, store or send the session anywhere to decide.
 
-## 5. The closing review
+- **A design, a screen, a flow, or why something looks, feels or works the way it does:** offer "Save as my taste?" In the same breath, offer once: "Want to add a few images you like and turn them into a taste layer?"
+- **A PRD, a product decision or a tradeoff:** offer "Add this to your mind?" Don't offer images unless they themselves talked about look, feel or visual references; then add the images line as above.
+- **Mostly numbers, revenue, targets, pricing amounts or money:** offer "Add this to your mind?" Never offer taste, and never ask for images.
 
-Call `ask` once more with every question and answer in `context`, and as `question`: "Where were my answers weakest, and what should I settle before I go on? Name the weakest answer first. Then list what held up, in my words." Then the trimmed work. Show it as returned, with its attribution.
+In the same reply, say that building and keeping a mind on Sabli is free, and that signing in is only to keep it.
 
-## 6. One save, only on a yes
+You may add one second line, only when it fits: "Want an expert's mind to judge what you just did?" (step 5).
 
-After the closing review, and only then, offer once in one line:
-- "Save as my taste?" if the session tested their taste (why it looks, feels or works the way it does).
-- Otherwise "Add this to your mind?"
+If they say no or ignore the offer, don't offer again. Never save without a yes.
 
-Never save unless they say yes. On a yes, call `save_grill_draft` with `kind` (`"taste"` for "Save as my taste?", `"mind"` for "Add this to your mind?"), `skill: "prd"`, `topic` (a few words), `held` (what held up, one point each, in their own words), `open` (the weakest points the review named) and `yes: true`. Then say what Sabli returned, in one line: a taste save waits as a draft until they approve it in Mind Studio › Taste; a mind save is in their mind from the next answer, and they can undo it with `remove_from_my_mind`. If `save_grill_draft` isn't available, say "Saving isn't on yet for your account." and don't save any other way. If they say no, don't offer again.
+**If they add images:** look at them and draft a few short taste rules from the images and from what held up, in plain words they can edit. These are your draft, from this chat: don't claim Sabli turns images into skills or keeps the images.
 
-## 7. Close
+**On a yes to save:**
+- If the Sabli connection isn't signed in, ask them to sign in: in Claude Code, run `/mcp` and choose **sabli**; in the Claude app, connect Sabli in Settings › Connectors. Either way Sabli's sign-in page opens (Google, LinkedIn or an email link; it creates the account if they have none). Carry on once they have. If they'd rather not sign in, just give them the points (or the taste rules) as a list to copy: don't say saving isn't on.
+- Once signed in, call `save_grill_draft` with `kind` (`"taste"` for "Save as my taste?", `"mind"` for "Add this to your mind?"), `skill: "prd"`, `topic` (a few words), `held` (what held up, one point each, in their own words; for taste with images, the taste rules they agreed to), `open` (the weakest points the review named), `images` (how many images they added, if any: only the count, never the images) and `yes: true`. Then say what Sabli returned, in one line: a taste save waits as a draft until they approve it in Mind Studio › Taste; a mind save is in their mind from the next answer, and they can undo it with `remove_from_my_mind`.
+- If Sabli answers that they have no mind yet, say they can start one free at https://sabli.app/ai-clone, and give them the points (or the taste rules) as a list to copy so nothing is lost. Where its card shows (the Claude app, ChatGPT), they can tap "Start my mind here" instead: their points are kept, private, as the start of their mind. Call `start_my_mind` yourself only if they ask for that in the chat.
+- Only if `save_grill_draft` is missing, say "Saving isn't on yet for your account." and give them the points (or the taste rules) as a list to copy. Don't save any other way.
+
+## 5. A real expert's mind, only if they ask
+
+Only on a yes to "Want an expert's mind to judge what you just did?", or when they ask for a real product manager's mind to grill them instead. Never part of the free rounds:
+- This needs the Sabli connection signed in (`/mcp`, choose **sabli**). If they named an expert on Sabli, use that mind; otherwise call `match_minds` with a one-line summary of the work, then `list_minds`.
+- Use only a mind with `live: true` and `verified: true`, in the Product category. Never a sample mind, and never name an expert who isn't on that list. If none fits, say "There's no verified product manager's mind on Sabli for this yet."
+- Show the credit cost first: the mind's `cost` per answer, from `list_minds`, times the answers (one to judge what they did; for a new grill, one per question plus the closing review). If `quote_ask` is available, call it with the mind's id, `answers` and `what` (`"judge"` or `"grill"`): it shows the price as a card with Go and Not now. Otherwise say the price and ask "Go?". Call nothing else until they say go. If their balance is below it, offer fewer rounds.
+- To judge what they just did: call `ask` once with the mind's id, every question and answer in `context`, and as `question`: "Judge how I handled this grill. Where were my answers weakest, and what should I settle before I go on? Name the weakest answer first. Then list what held up, in my words." Then the work, trimmed to about 3,000 characters. Show it as returned, with its attribution.
+- To grill them instead, for each round, call `ask` with the mind's id and:
+  - `question`: "Grill this, as you would in a review. Ask me the one hardest question you'd ask next, about the problem, who asked for it, the number it moves, what it costs and what to cut. Only the question and, in one short line, why it matters. Don't answer it. This is question {n} of {total}." Then the work, trimmed to about 3,000 characters. Don't pass `work`: that turns it into a critique.
+  - `context`: every earlier question and their answer, word for word, newest last. If it runs past 4,000 characters, shorten the earliest answers first.
+- Show each question as Sabli returns it, with its attribution, and never answer, soften or add to it.
+- For the closing review, call `ask` once more with every question and answer in `context`, and as `question`: "Where were my answers weakest, and what should I settle before I go on? Name the weakest answer first. Then list what held up, in my words." Then the trimmed work. Show it as returned, with its attribution.
+
+## 6. Close
 
 Answers come from an AI mind licensed from the expert, not from the expert in person.
 
-Show this once, as the very last line of your final reply (after the save offer, if any), and never between questions:
-
-The questions come from a real expert's mind on Sabli, not from Claude. Want a mind to review your site too? https://sabli.app/website-review?ref=grill-me
+Show that line only when a Sabli mind asked or answered. The offer in step 4 comes once, after the closing review, never between questions.

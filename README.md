@@ -24,21 +24,25 @@ Then run `/mcp`, choose **sabli** and sign in.
 | `second-opinion` | Two minds on the same question, compared |
 | `founder-team` | Your founder team (a designer, a product lead, growth) on one decision: who answers and the price first, then each answer apart and a combined read |
 | `rate-an-answer` | Tells the expert's mind how an answer landed |
-| `grill-a-design` | A design mind asks your screen, flow or design decision the hard questions one at a time, then says where your answers were weakest. Runs only when you ask |
-| `grill-a-prd` | A product mind does the same for your PRD or product decision. Runs only when you ask |
+| `grill-a-design` | Grill me: the hard questions on your screen, flow or design decision, one at a time, then where your answers were weakest. Free, no sign-in. Runs only when you ask |
+| `grill-a-prd` | The same for your PRD or product decision. Free, no sign-in. Runs only when you ask |
 | `debrief-meeting` | A mind reads your meeting transcript or call notes and says what the room missed, the polite lies, the one question to ask next and the rules decided out loud, which you can save to your taste. Runs only when you ask |
 
-Every question uses credits from your Sabli plan; the skills ask before spending them.
+Questions to a Sabli mind use credits from your Sabli plan; the skills show the cost and ask before spending them. The grill skills' rounds are free.
 
 ## Grill me
 
-The install is the same as above: `/plugin marketplace add rubensmangorrinha/sabli-plugin`, then `/plugin install sabli@sabli`, then `/mcp`, choose **sabli** and sign in.
+The install is the same as above: `/plugin marketplace add rubensmangorrinha/sabli-plugin`, then `/plugin install sabli@sabli`. The grill itself needs no sign-in.
 
 - `/sabli:grill-a-design`, then paste your checkout flow (the screens as text, or a description of each step).
 - `/sabli:grill-a-prd`, then paste your PRD.
 - Say "stop" after any round to end there and go straight to the closing review.
 
-Every question comes from a verified, live expert's AI mind on Sabli, with its attribution, never from Claude. The price shows first, and nothing runs until you say yes. Answers come from an AI mind licensed from the expert, not from the expert in person.
+The rounds are free: Claude asks 4 hard questions, one at a time, each with one line on why it matters, then gives a closing review. No sign-in and no credits.
+
+At the end, one offer, picked from the session itself: "Save as my taste?" for a design or how something looks and feels (with the option to add a few images you like and draft taste rules from them), or "Add this to your mind?" for a PRD, a product decision or numbers. Building and keeping a mind on Sabli is free; you sign in (`/mcp` and choose **sabli** in Claude Code, or connect Sabli in the Claude app; both open Sabli's sign-in page) only to keep it, and nothing is saved without your yes. Rather not sign in, or no mind yet? You get the points to copy, and with no mind, a link to start one free, or in the Claude app, "Start my mind here" to keep them as the private start of your mind. Nothing about the session is sent anywhere to pick the offer.
+
+Want an expert's mind to judge what you just did, or to grill you instead? Say yes or ask for it: the credit cost shows first, and nothing runs until you say yes. Answers come from an AI mind licensed from the expert, not from the expert in person.
 
 ## Debrief a meeting
 

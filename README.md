@@ -40,7 +40,7 @@ The install is the same as above: `/plugin marketplace add rubensmangorrinha/sab
 
 The rounds are free: Claude asks 4 hard questions, one at a time, each with one line on why it matters, then gives a closing review. No sign-in and no credits.
 
-At the end, one offer, picked from the session itself: "Save as my taste?" for a design or how something looks and feels (with the option to add a few images you like and draft taste rules from them), or "Add this to your mind?" for a PRD, a product decision or numbers. Building and keeping a mind on Sabli is free; you sign in (`/mcp`, choose **sabli**) only to keep it, and nothing is saved without your yes. Rather not sign in, or no mind yet? You get the points to copy, and with no mind, a link to start one free. Nothing about the session is sent anywhere to pick the offer.
+At the end, one offer, picked from the session itself: "Save as my taste?" for a design or how something looks and feels (with the option to add a few images you like and draft taste rules from them), or "Add this to your mind?" for a PRD, a product decision or numbers. Building and keeping a mind on Sabli is free; you sign in (`/mcp` and choose **sabli** in Claude Code, or connect Sabli in the Claude app; both open Sabli's sign-in page) only to keep it, and nothing is saved without your yes. Rather not sign in, or no mind yet? You get the points to copy, and with no mind, a link to start one free. Nothing about the session is sent anywhere to pick the offer.
 
 Want an expert's mind to judge what you just did, or to grill you instead? Say yes or ask for it: the credit cost shows first, and nothing runs until you say yes. Answers come from an AI mind licensed from the expert, not from the expert in person.
 

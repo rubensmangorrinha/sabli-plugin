@@ -24,7 +24,7 @@ Then run `/mcp`, choose **sabli** and sign in.
 | `second-opinion` | Two minds on the same question, compared |
 | `founder-team` | Your founder team (a designer, a product lead, growth) on one decision: who answers and the price first, then each answer apart and a combined read |
 | `rate-an-answer` | Tells the expert's mind how an answer landed |
-| `grill-a-design` | Grill me: the hard questions on your screen, flow or design decision, one at a time, then where your answers were weakest. Free, no sign-in. Runs only when you ask |
+| `grill-a-design` | Grill me: the hard questions on your screen, flow or design decision, one at a time, then where your answers were weakest. Or start from scratch: the questions that open a project, then a brief to build from. Free, no sign-in. Runs only when you ask |
 | `grill-a-prd` | The same for your PRD or product decision. Free, no sign-in. Runs only when you ask |
 | `debrief-meeting` | A mind reads your meeting transcript or call notes and says what the room missed, the polite lies, the one question to ask next and the rules decided out loud, which you can save to your taste. Runs only when you ask |
 
@@ -36,6 +36,7 @@ The install is the same as above: `/plugin marketplace add rubensmangorrinha/sab
 
 - `/sabli:grill-a-design`, then paste your checkout flow (the screens as text, or a description of each step).
 - `/sabli:grill-a-prd`, then paste your PRD.
+- Nothing to paste yet? Say you're starting from scratch: the 4 questions become the ones that start the project (who it's for, what it lets them do, the smallest version, what could make it fail), and the close is a short brief in your own words to paste as the project's first message.
 - Say "stop" after any round to end there and go straight to the closing review.
 
 The rounds are free: Claude asks 4 hard questions, one at a time, each with one line on why it matters, then gives a closing review. No sign-in and no credits.

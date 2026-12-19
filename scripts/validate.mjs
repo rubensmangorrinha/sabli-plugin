@@ -89,6 +89,27 @@ for (const [dir, headings] of Object.entries(ON_REQUEST)) {
   }
 }
 
+// 3b. The two grill skills keep one shape, and both can start from scratch.
+const GRILL = [
+  "## 1. Something to show, or from scratch", "## 2. The rounds (4 by default)", "## 3. The closing review",
+  "## 4. One offer, then stop", "## 5. A real expert's mind, only if they ask", "## 6. Close",
+];
+for (const dir of ["grill-a-design", "grill-a-prd"]) {
+  const file = join(skillsDir, dir, "SKILL.md");
+  const text = readFileSync(file, "utf8");
+  if (frontmatter(text)?.fields["disable-model-invocation"] !== "true") fail(file, "must set disable-model-invocation: true");
+  let at = -1;
+  for (const h of GRILL) {
+    const i = text.indexOf(`\n${h}\n`);
+    if (i < 0) fail(file, `missing heading "${h}"`);
+    else if (i < at) fail(file, `heading "${h}" out of order`);
+    else at = i;
+  }
+  for (const must of ["or are you starting from scratch?", "**From scratch,** the four questions", "**From scratch,** the closing review", "Not decided yet.", "live: true", "verified: true", "yes: true"]) {
+    if (!text.includes(must)) fail(file, `missing "${must}"`);
+  }
+}
+
 // 4. The debrief fixture: the sample has the sections, and every quote is in the transcript.
 const fx = join(root, "tests", "fixtures", "debrief-meeting");
 // Quote marks inside a quote may change style ("overdue" as 'overdue'); the words may not.

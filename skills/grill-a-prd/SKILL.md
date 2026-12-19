@@ -1,6 +1,6 @@
 ---
 name: grill-a-prd
-description: Only when the person asks to grill, stress-test or poke holes in a PRD or a product decision. Claude asks the hard questions one at a time, free and without signing in, then says where the answers were weakest. A real product manager's mind on Sabli can grill them instead, for credits, only if they ask. Never start it on your own.
+description: Only when the person asks to grill, stress-test or poke holes in a PRD or a product decision, or to be grilled on a project they are about to start from scratch. Claude asks the hard questions one at a time, free and without signing in, then says where the answers were weakest. A real product manager's mind on Sabli can grill them instead, for credits, only if they ask. Never start it on your own.
 disable-model-invocation: true
 ---
 
@@ -8,9 +8,14 @@ disable-model-invocation: true
 
 The grill is free. Claude asks the questions itself, one at a time, then gives a closing review. No sign-in to Sabli and no credits: during the free rounds, never call `ask`, `match_minds` or `list_minds`, and never stop because the person is signed out or out of credits.
 
-## 1. Get the work
+## 1. Something to show, or from scratch
 
-Ask for a PRD or a product decision, as text: pasted, a file they point to, or their description of it. Take out other people's names and personal details first.
+If they came with the work (pasted, a file they point to, or described), go straight to the rounds. If they already said they have nothing yet, take the scratch path without asking. Otherwise ask one line and wait: "Do you already have something to show me, or are you starting from scratch?"
+
+- **They have something:** ask for a PRD or a product decision, as text: pasted, a file they point to, or their description of it.
+- **From scratch:** ask one line: "What do you want to build, in a sentence or two?" A rough idea is enough: never ask them to write more before the first question.
+
+Take out other people's names and personal details first.
 
 ## 2. The rounds (4 by default)
 
@@ -18,11 +23,24 @@ Ask one question per round, then wait for their answer. Each question is:
 - the one hardest question a senior product manager would ask next in a review, about the problem, who asked for it, the number it moves, what it costs and what to cut;
 - then, in one short line, why it matters.
 
+**From scratch,** the four questions are the ones that start the project, in this order, each shaped by their earlier answers: the problem and who has it, and who has told them so; what those people do about it today; the number it should move and how they'd know it moved; the smallest version worth building and what they'd cut first. The same shape: one question, then one line on why it matters. Never design it for them or suggest the answer.
+
 Nothing else: no answer, no hints, no praise, no list of options. Each question builds on their earlier answers and goes after the weakest one. Number it ("Question 2 of 4"). Say once, with the first question, that they can say stop after any round. If they say stop, go to step 3 with the rounds so far, or end there if they'd rather not.
 
 ## 3. The closing review
 
 Say where their answers were weakest and what to settle before they go on: name the weakest answer first, quoting it. Then list what held up, in their own words.
+
+**From scratch,** the closing review is a brief to start the project from, in their own words, under exactly these lines:
+
+- **The problem:**
+- **Who has it:**
+- **How we'll know it worked:**
+- **The smallest version:**
+- **What stays out:**
+- **Settle first:**
+
+"Settle first" is their weakest answer, quoted, and the question it leaves open. Put nothing in the brief they didn't say: a line they never answered reads "Not decided yet." Then say in one line: "Paste this as the first message of the project." What held up, for the offer below, is the brief's decided lines.
 
 ## 4. One offer, then stop
 

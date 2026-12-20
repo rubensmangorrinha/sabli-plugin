@@ -11,7 +11,7 @@ The founder team is a small team of real experts' AI minds (design, product, gro
 2. **Shape the decision** in one or two sentences, with the numbers they have. Leave out names and private details it doesn't need.
 3. **First call, free.** Call `founder_team` with the decision (and `minds` if named). It returns who would answer, why each one fits, and the price, one credit per mind that answers. Nothing is charged. Show who and the price, and wait for a yes. A seat with no expert says so; never fill it or speak for it.
 4. **One person named, and part of it is outside their field:** the first call may offer another mind for that part, with its own price. Ask whether they want it; pass `guest` only if they say yes.
-5. **Ask.** Call again with the same decision and the `minds`, `credits` (and `team: true` when they asked the team) that the first call returned.
+5. **Ask.** Call `founder_team` again exactly as the first call's reply spells out: the same decision, the same people and the price it quoted (and `team: true` when they asked the team). Never change the price yourself.
 6. **Show the team's answers apart,** each under its expert's name and "AI mind", then the combined read, which is Sabli's summary of where they agree and disagree, never an expert's voice. Don't merge the answers or pick a side: the founder decides, and the minds don't do the work.
 7. **Follow-ups** to one of them go back to that mind with `ask` (its own conversation), or to the team with `founder_team` again.
 

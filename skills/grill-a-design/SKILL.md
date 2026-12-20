@@ -52,7 +52,7 @@ Start at the stage that fits what they have: a brief with no screens yet starts 
 
 How to make it: where you can write files (Claude Code), one plain HTML file, `grill/wireframes.html`, with the brief beside it as `grill/brief.md`, and say where they are. Where you can't, show it in the chat. If they'd rather make it in another tool, give them the prompt instead: the brief, then these same rules, ready to paste.
 
-**Grill the flow.** Straight after, run the rounds of step 2 again on what you made, 3 by default ("Flow, question 1 of 3"). Each question names a screen and what they said that it breaks or leaves open. Then the closing review of step 3, and offer in one line to fix what it named in the wireframes.
+**Grill the flow.** Straight after, run the rounds of step 2 again on what you made, 3 by default ("Flow, question 1 of 3"). Only about the flow itself: the order of the screens, what is missing between them, and the empty, loading, error and way-back states. Nothing about look, wording or layout: the mocks get their own grill. Each question names a screen and what they said that it breaks or leaves open. Then the closing review of step 3, and offer in one line to fix what it named in the wireframes.
 
 **The look.** Offer: "Want to add a few screens you like, then see the first mocks?" On a yes, look at the images they add and draft a few short taste rules from them and from what held up, in plain words they can edit. These are your draft, from this chat: don't claim Sabli turns images into skills or keeps the images. Then make first mocks of the flow's main screens, at most 3, following those rules. If they add no images, make them in a plain, neutral look and say so.
 

@@ -43,8 +43,8 @@ The rounds are free: Claude asks 4 hard questions, one at a time, each with one 
 
 It doesn't end at the review. After each one, Claude offers the next thing to make, one line at a time, and grills that too. Still free, and nothing is made without your yes:
 
-- **Design:** the first wireframes of the whole flow, a grill on them, then a few screens you like, first mocks in that look, and a grill on the mocks.
-- **PRD:** a one-page PRD, a grill on it, your evidence marked line by line (backed, a guess or contradicted), the first slice with the number that says stop, and a prompt to build it or a hand-over to the design grill for its flow.
+- **Design:** the first wireframes of the whole flow, a grill on their order and missing states, then a few screens you like, first mocks in that look, and a grill on the mocks.
+- **PRD:** a one-page PRD, your evidence marked line by line (backed, a guess or contradicted), a grill that goes at the guesses first, the first slice worked out in 3 questions with the number that says stop, and a prompt to build it or a hand-over to the design grill for its flow.
 
 In Claude Code the brief, the PRD and the wireframes are kept as files in a `grill/` folder of your project. Rather make them in another tool? You get the prompt to paste.
 

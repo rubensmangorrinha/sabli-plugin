@@ -92,7 +92,7 @@ for (const [dir, headings] of Object.entries(ON_REQUEST)) {
 // 3b. The two grill skills keep one shape, and both can start from scratch.
 const GRILL = [
   "## 1. Something to show, or from scratch", "## 2. The rounds (4 by default)", "## 3. The closing review",
-  "## 4. One offer, then stop", "## 5. A real expert's mind, only if they ask", "## 6. Close",
+  "## 4. The next stage, one line at a time", "## 5. One offer, then stop", "## 6. A real expert's mind, only if they ask", "## 7. Close",
 ];
 for (const dir of ["grill-a-design", "grill-a-prd"]) {
   const file = join(skillsDir, dir, "SKILL.md");
@@ -105,7 +105,7 @@ for (const dir of ["grill-a-design", "grill-a-prd"]) {
     else if (i < at) fail(file, `heading "${h}" out of order`);
     else at = i;
   }
-  for (const must of ["or are you starting from scratch?", "**From scratch,** the four questions", "**From scratch,** the closing review", "Not decided yet.", "live: true", "verified: true", "yes: true"]) {
+  for (const must of ["or are you starting from scratch?", "**From scratch,** the four questions", "**From scratch,** the closing review", "Not decided yet.", "never make anything without a yes", "never call Sabli for a stage", "If they'd rather make it in another tool, give them the prompt instead", "live: true", "verified: true", "yes: true"]) {
     if (!text.includes(must)) fail(file, `missing "${must}"`);
   }
 }

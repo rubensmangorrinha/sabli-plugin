@@ -41,6 +41,13 @@ The install is the same as above: `/plugin marketplace add rubensmangorrinha/sab
 
 The rounds are free: Claude asks 4 hard questions, one at a time, each with one line on why it matters, then gives a closing review. No sign-in and no credits.
 
+It doesn't end at the review. After each one, Claude offers the next thing to make, one line at a time, and grills that too. Still free, and nothing is made without your yes:
+
+- **Design:** the first wireframes of the whole flow, a grill on them, then a few screens you like, first mocks in that look, and a grill on the mocks.
+- **PRD:** a one-page PRD, a grill on it, your evidence marked line by line (backed, a guess or contradicted), the first slice with the number that says stop, and a prompt to build it or a hand-over to the design grill for its flow.
+
+In Claude Code the brief, the PRD and the wireframes are kept as files in a `grill/` folder of your project. Rather make them in another tool? You get the prompt to paste.
+
 At the end, one offer, picked from the session itself: "Save as my taste?" for a design or how something looks and feels (with the option to add a few images you like and draft taste rules from them), or "Add this to your mind?" for a PRD, a product decision or numbers. Building and keeping a mind on Sabli is free; you sign in (`/mcp` and choose **sabli** in Claude Code, or connect Sabli in the Claude app; both open Sabli's sign-in page) only to keep it, and nothing is saved without your yes. Rather not sign in, or no mind yet? You get the points to copy, and with no mind, a link to start one free, or in the Claude app, "Start my mind here" to keep them as the private start of your mind. Nothing about the session is sent anywhere to pick the offer.
 
 Want an expert's mind to judge what you just did, or to grill you instead? Say yes or ask for it: the credit cost shows first, and nothing runs until you say yes. Answers come from an AI mind licensed from the expert, not from the expert in person.

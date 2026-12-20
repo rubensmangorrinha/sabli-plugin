@@ -6,11 +6,11 @@ disable-model-invocation: true
 
 # Grill a design
 
-The grill is free. Claude asks the questions itself, one at a time, then gives a closing review. No sign-in to Sabli and no credits: during the free rounds, never call `ask`, `match_minds` or `list_minds`, and never stop because the person is signed out or out of credits.
+The grill is free. Claude asks the questions itself, one at a time, gives a closing review, then offers to make the next thing and grill that too. No sign-in to Sabli and no credits: during the free rounds and the stages that follow them, never call `ask`, `match_minds` or `list_minds`, and never stop because the person is signed out or out of credits.
 
 ## 1. Something to show, or from scratch
 
-If they came with the work (pasted, a file they point to, or described), go straight to the rounds. If they already said they have nothing yet, take the scratch path without asking. Otherwise ask one line and wait: "Do you already have something to show me, or are you starting from scratch?"
+If they came with the work (pasted, a file they point to, or described), go straight to the rounds. If what they bring is a brief or a PRD with no screens yet (from a grill, or their own), skip the rounds: say so in one line and go to step 4 at the flow. If they already said they have nothing yet, take the scratch path without asking. Otherwise ask one line and wait: "Do you already have something to show me, or are you starting from scratch?"
 
 - **They have something:** ask for a screen, a flow or a design decision, as text: pasted, a file they point to, or their description of it.
 - **From scratch:** ask one line: "What do you want to design, in a sentence or two?" A rough idea is enough: never ask them to write more before the first question.
@@ -42,17 +42,35 @@ Say where their answers were weakest and what to settle before they go on: name 
 
 "Settle first" is their weakest answer, quoted, and the question it leaves open. Put nothing in the brief they didn't say: a line they never answered reads "Not decided yet." Then say in one line: "Paste this as the first message of the project." What held up, for the offer below, is the brief's decided lines.
 
-## 4. One offer, then stop
+## 4. The next stage, one line at a time
 
-After the closing review, make one offer, then stop. Don't list every option. Pick it from this chat only: never save, store or send the session anywhere to decide.
+The grill is a loop: grill, make, grill again. After a closing review or a brief, offer only the next stage, in one line, and wait. Never offer two stages at once, never make anything without a yes, and never call Sabli for a stage: Claude makes it, free. If they say no or stop at any point, go to step 5.
 
-- **A design, a screen, a flow, or why something looks, feels or works the way it does:** offer "Save as my taste?" In the same breath, offer once: "Want to add a few images you like and turn them into a taste layer?"
+Start at the stage that fits what they have: a brief with no screens yet starts at the flow; wireframes or a flow starts at the look; finished designs have no next stage, so go to step 5.
+
+**The flow.** Offer: "Want the first wireframes of the whole flow?" On a yes, draw the flow end to end in grey boxes: every screen in order, what's on it, the one action it asks for, and the empty, loading and error states the grill surfaced. Only from the brief and their answers: label anything they haven't decided "Not decided yet" and never fill it in. No colour, no styling, no invented copy beyond plain labels.
+
+How to make it: where you can write files (Claude Code), one plain HTML file, `grill/wireframes.html`, with the brief beside it as `grill/brief.md`, and say where they are. Where you can't, show it in the chat. If they'd rather make it in another tool, give them the prompt instead: the brief, then these same rules, ready to paste.
+
+**Grill the flow.** Straight after, run the rounds of step 2 again on what you made, 3 by default ("Flow, question 1 of 3"). Each question names a screen and what they said that it breaks or leaves open. Then the closing review of step 3, and offer in one line to fix what it named in the wireframes.
+
+**The look.** Offer: "Want to add a few screens you like, then see the first mocks?" On a yes, look at the images they add and draft a few short taste rules from them and from what held up, in plain words they can edit. These are your draft, from this chat: don't claim Sabli turns images into skills or keeps the images. Then make first mocks of the flow's main screens, at most 3, following those rules. If they add no images, make them in a plain, neutral look and say so.
+
+How to make it: where you can write files (Claude Code), `grill/mocks.html`, and say where they are. Where you can't, show it in the chat. If they'd rather make it in another tool, give them the prompt instead: the brief, the flow and the taste rules, ready to paste.
+
+**Grill the mocks.** Run the rounds again on the mocks, 3 by default ("Mocks, question 1 of 3"), against the brief and the taste rules they agreed to. Then the closing review, then step 5.
+
+## 5. One offer, then stop
+
+Once the loop of step 4 has ended (its last stage is done, or they said no or stop), make one offer, then stop. What held up is everything that held up across the stages. Don't list every option. Pick it from this chat only: never save, store or send the session anywhere to decide.
+
+- **A design, a screen, a flow, or why something looks, feels or works the way it does:** offer "Save as my taste?" Only if step 4 never reached the look (so images were never offered), in the same breath offer once: "Want to add a few images you like and turn them into a taste layer?"
 - **A PRD, a product decision or a tradeoff:** offer "Add this to your mind?" Don't offer images unless they themselves talked about look, feel or visual references; then add the images line as above.
 - **Mostly numbers, revenue, targets, pricing amounts or money:** offer "Add this to your mind?" Never offer taste, and never ask for images.
 
 In the same reply, say that building and keeping a mind on Sabli is free, and that signing in is only to keep it.
 
-You may add one second line, only when it fits: "Want an expert's mind to judge what you just did?" (step 5).
+You may add one second line, only when it fits: "Want an expert's mind to judge what you just did?" (step 6).
 
 If they say no or ignore the offer, don't offer again. Never save without a yes.
 
@@ -64,7 +82,7 @@ If they say no or ignore the offer, don't offer again. Never save without a yes.
 - If Sabli answers that they have no mind yet, say they can start one free at https://sabli.app/ai-clone, and give them the points (or the taste rules) as a list to copy so nothing is lost. Where its card shows (the Claude app, ChatGPT), they can tap "Start my mind here" instead: their points are kept, private, as the start of their mind. Call `start_my_mind` yourself only if they ask for that in the chat.
 - Only if `save_grill_draft` is missing, say "Saving isn't on yet for your account." and give them the points (or the taste rules) as a list to copy. Don't save any other way.
 
-## 5. A real expert's mind, only if they ask
+## 6. A real expert's mind, only if they ask
 
 Only on a yes to "Want an expert's mind to judge what you just did?", or when they ask for a real designer's mind to grill them instead. Never part of the free rounds:
 - This needs the Sabli connection signed in (`/mcp`, choose **sabli**). If they named an expert on Sabli, use that mind; otherwise call `match_minds` with a one-line summary of the work, then `list_minds`.
@@ -77,8 +95,8 @@ Only on a yes to "Want an expert's mind to judge what you just did?", or when th
 - Show each question as Sabli returns it, with its attribution, and never answer, soften or add to it.
 - For the closing review, call `ask` once more with every question and answer in `context`, and as `question`: "Where were my answers weakest, and what should I settle before I go on? Name the weakest answer first. Then list what held up, in my words." Then the trimmed work. Show it as returned, with its attribution.
 
-## 6. Close
+## 7. Close
 
 Answers come from an AI mind licensed from the expert, not from the expert in person.
 
-Show that line only when a Sabli mind asked or answered. The offer in step 4 comes once, after the closing review, never between questions.
+Show that line only when a Sabli mind asked or answered. The offer in step 5 comes once, at the end of the loop, never between questions or stages.

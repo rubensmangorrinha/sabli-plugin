@@ -30,6 +30,18 @@ Then run `/mcp`, choose **sabli** and sign in.
 
 Questions to a Sabli mind use credits from your Sabli plan; the skills show the cost and ask before spending them. The grill skills' rounds are free.
 
+## Sabli's own offers in answers
+
+Sabli is a paid product, and some results from its tools and skills carry a line that promotes Sabli itself. So you know when an answer includes our own advertising, this is all of it:
+
+- **Under an answer:** a "Continue on Sabli" link to the same answer on sabli.app, where follow-ups use your Sabli credits.
+- **After a question about onboarding or sign-up:** the answer can add one line offering Sabli's onboarding review (a paid service with a free first finding) or its free sign-up checker. At most once a day.
+- **After a page review (`review_page`):** a link to the full review on sabli.app, and one line saying the mind can check the page every week.
+- **When your credits or included answers run out:** where to get more credits on sabli.app. Shown only then.
+- **At the end of a grill or a debrief:** one offer to save what held up to your taste or your mind on Sabli (free, needs a Sabli account), or a link to start a mind there. With an expert's mind as a paid option, price first.
+
+Nothing is bought, started or saved without your yes, and no offer comes from another company.
+
 ## Grill me
 
 The install is the same as above: `/plugin marketplace add rubensmangorrinha/sabli-plugin`, then `/plugin install sabli@sabli`. The grill itself needs no sign-in.

@@ -10,7 +10,7 @@
     {
       "name": "sabli",
       "displayName": "Sabli",
-      "description": "Ask AI minds of real, named experts (product, pricing, growth, design and more) without leaving Claude Code. Answers, deliverables like PRDs, and critiques, with the expert's name on them.",
+      "description": "Ask AI minds of real, named experts (product, pricing, growth, design and more) without leaving Claude Code. Answers, deliverables like PRDs, and critiques, with the expert's name on them. Some answers carry Sabli's own offers; the README lists them.",
       "category": "productivity",
       "source": "./"
     }
